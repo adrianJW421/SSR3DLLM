@@ -1,20 +1,33 @@
-# SSR3D-LLM
+<h1 align="center">SSR3D-LLM: Structured Spatial Reasoning via Latent Steps for Fine-Grained Grounding in Unified 3D-LLMs</h1>
 
-**SSR3D-LLM: Structured Spatial Reasoning via Latent Steps for Fine-Grained Grounding in Unified 3D-LLMs**
+<h3 align="center">NeurIPS 2026</h3>
 
-**Jiawei Li**<sup>1</sup>, **Ziyi Liu**<sup>2,†</sup>, **Weijie Shi**<sup>1</sup>, **Long Chen**<sup>1</sup>, **Jiajie Xu**<sup>2</sup>, **Xiaofang Zhou**<sup>1</sup>
-
-<p>
-<sup>1</sup>The Hong Kong University of Science and Technology<br>
-<sup>2</sup>Soochow University<br>
-<sup>†</sup>Corresponding author
+<p align="center">
+  <a href="https://arxiv.org/abs/2605.28490"><img src="docs/figs/badges/paper.svg" alt="Paper on arXiv: 2605.28490"></a>
+  <a href="https://figshare.com/articles/online_resource/SSR3DLLM-Assets/31386127"><img src="docs/figs/badges/data.svg" alt="Available data and assets on Figshare"></a>
+  <a href="#models-and-data"><img src="docs/figs/badges/release.svg" alt="Model and data release status"></a>
+  <a href="#citation"><img src="docs/figs/badges/citation.svg" alt="BibTeX citation"></a>
 </p>
 
-Contact: [Jiawei Li](mailto:jlijz@cse.ust.hk) · [Ziyi Liu](mailto:liuziyi@suda.edu.cn)
+<p align="center">
+  <strong>Jiawei Li<sup>1</sup>, Ziyi Liu<sup>2,†</sup>, Weijie Shi<sup>1</sup>,<br>
+  Long Chen<sup>1</sup>, Jiajie Xu<sup>2</sup>, Xiaofang Zhou<sup>1</sup></strong>
+</p>
 
-Official code repository for SSR3D-LLM, including model components, evaluation and demonstration scripts, configuration templates, and data preparation tools.
+<p align="center">
+  <sup>1</sup> The Hong Kong University of Science and Technology<br>
+  <sup>2</sup> Soochow University
+</p>
 
-[Paper (arXiv)](https://arxiv.org/abs/2605.28490) · [Available assets (Figshare)](https://figshare.com/articles/online_resource/SSR3DLLM-Assets/31386127) · [Models and data](#models-and-data) · [Citation](#citation)
+<p align="center">
+  <sup>†</sup> Corresponding author<br>
+  <a href="mailto:jlijz@cse.ust.hk"><code>jlijz@cse.ust.hk</code></a> &nbsp;
+  <a href="mailto:liuziyi@suda.edu.cn"><code>liuziyi@suda.edu.cn</code></a>
+</p>
+
+---
+
+Official code repository for the **NeurIPS 2026** paper **SSR3D-LLM**, including model components, evaluation and demonstration scripts, configuration templates, and data preparation tools.
 
 The summary and results below follow the current revised manuscript. The linked arXiv preprint is an earlier version. Final task-specific model releases, matching resources, and Hugging Face hosting are still in preparation; see [release status](#models-and-data).
 

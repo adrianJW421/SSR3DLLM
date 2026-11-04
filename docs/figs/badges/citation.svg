@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="28" viewBox="0 0 132 28" role="img" aria-labelledby="title">
+  <title id="title">BibTeX citation</title>
+  <defs><clipPath id="badge"><rect width="132" height="28" rx="4"/></clipPath></defs>
+  <g clip-path="url(#badge)">
+    <rect width="52" height="28" fill="#263445"/>
+    <rect x="52" width="80" height="28" fill="#7057A3"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="600" letter-spacing="0.6">
+    <text x="26" y="18">CITE</text>
+    <text x="92" y="18">BIBTEX</text>
+  </g>
+</svg>
