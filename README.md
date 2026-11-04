@@ -7,7 +7,7 @@
 <p>
 <sup>1</sup>The Hong Kong University of Science and Technology<br>
 <sup>2</sup>Soochow University<br>
-<sup>†</sup>Corresponding author: Ziyi Liu
+<sup>†</sup>Corresponding author
 </p>
 
 Contact: [Jiawei Li](mailto:jlijz@cse.ust.hk) · [Ziyi Liu](mailto:liuziyi@suda.edu.cn)
