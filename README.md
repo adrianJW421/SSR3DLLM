@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2605.28490"><img src="docs/figs/badges/paper.svg" alt="Paper on arXiv: 2605.28490"></a>
-  <a href="https://figshare.com/articles/online_resource/SSR3DLLM-Assets/31386127"><img src="docs/figs/badges/data.svg" alt="Available data and assets on Figshare"></a>
+  <a href="https://huggingface.co/datasets/nerozac421/SSR3DLLM"><img src="docs/figs/badges/data.svg" alt="SSR3D-LLM dataset repository on Hugging Face"></a>
   <a href="#models-and-data"><img src="docs/figs/badges/release.svg" alt="Model and data release status"></a>
   <a href="#citation"><img src="docs/figs/badges/citation.svg" alt="BibTeX citation"></a>
 </p>
