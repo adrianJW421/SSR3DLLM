@@ -1,6 +1,6 @@
 # Preserved upstream license texts
 
-These files reproduce the indicated upstream texts without modification. Scope and attribution are documented in [third-party notices](../THIRD_PARTY_NOTICES.md) and the [asset inventory](../docs/asset_licenses.md). A license copy does not extend its scope to unrelated code, data, or weights.
+These files reproduce the indicated upstream texts without modification. Scope and attribution are documented in [third-party notices](../THIRD_PARTY_NOTICES.md) and the [asset inventory](../docs/asset_licenses.md).
 
 Sources checked on 2026-11-05.
 
