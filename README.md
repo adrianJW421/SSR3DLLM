@@ -318,4 +318,4 @@ We thank the PhD students who assisted with the quality assessment of the refere
 
 ## License
 
-Project code is distributed under the [MIT License](LICENSE). Third-party code, datasets, and pretrained models retain their respective licenses and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original SSR3D-LLM code is distributed under the [MIT License](LICENSE). Incorporated code, datasets, annotations, features, and pretrained weights retain their respective licenses and access terms, including non-commercial restrictions where applicable. See [third-party notices](THIRD_PARTY_NOTICES.md) and the [asset sources and license inventory](docs/asset_licenses.md).

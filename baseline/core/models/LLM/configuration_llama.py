@@ -1,4 +1,6 @@
 # coding=utf-8
+# Adapted for the SSR3D-LLM research codebase; upstream notices are retained.
+# License: Apache-2.0; see licenses/Apache-2.0.txt and THIRD_PARTY_NOTICES.md at repository root.
 # Copyright 2022 EleutherAI and the HuggingFace Inc. team. All rights reserved.
 #
 # This code is based on EleutherAI's GPT-NeoX library and the GPT-NeoX

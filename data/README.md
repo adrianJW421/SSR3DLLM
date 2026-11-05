@@ -1,5 +1,7 @@
 # Data Setup (Evaluation Release)
 
+Asset sources, licenses, and access conditions are listed in the [license inventory](../docs/asset_licenses.md). Dataset and model terms remain separate from the project code license.
+
 `data/` is placeholder-only in this repository.
 Do not commit real datasets or checkpoints.
 

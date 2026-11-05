@@ -1,3 +1,5 @@
+# Adapted for the SSR3D-LLM research codebase; upstream notices are retained.
+# License: Apache-2.0; see licenses/Apache-2.0.txt and THIRD_PARTY_NOTICES.md at repository root.
 # Copyright (c) OpenMMLab. All rights reserved.
 from collections import OrderedDict
 from typing import Sequence

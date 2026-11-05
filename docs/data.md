@@ -1,5 +1,7 @@
 # Data & Checkpoints
 
+Asset sources, licenses, and access conditions are listed in the [license inventory](asset_licenses.md). Dataset and model terms remain separate from the project code license.
+
 The Git repository stores code and configuration files; large resources are hosted in the [official Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). Download the resources for your task and place them under `data/` or configure their external paths.
 
 ## 1) Resource repository and local placement
