@@ -29,7 +29,7 @@
 
 Official code repository for the **NeurIPS 2026** paper **SSR3D-LLM**, including model components, evaluation and demonstration scripts, configuration templates, and data preparation tools.
 
-The summary and results below follow the current revised manuscript. The linked arXiv preprint is an earlier version. Final task-specific model releases, matching resources, and Hugging Face hosting are still in preparation; see [release status](#models-and-data).
+The summary and results below follow the current revised manuscript. The linked arXiv preprint is an earlier version. Task-specific checkpoints and matching data resources are hosted in the [official Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM); see [models and data](#models-and-data).
 
 <figure align="center">
   <img src="docs/figs/paper/teaser_release_20260507.png" alt="QPG vs. S3G teaser" width="100%"/>
@@ -151,16 +151,15 @@ Displayed cue labels explain the saved example; default inference does not consu
 
 ## Models and Data
 
-The existing asset collection is available on [Figshare](https://figshare.com/articles/online_resource/SSR3DLLM-Assets/31386127) ([DOI: 10.6084/m9.figshare.31386127.v1](https://doi.org/10.6084/m9.figshare.31386127.v1)). It contains Nr3D/Sr3D cue annotations, a ScanRefer/Multi3DRef annotation archive, model files including the packed `SSR3DLLM.ckpt`, and several Mask3D feature archives.
+Project-owned annotations, checkpoints, and feature archives are distributed through the [official Hugging Face resource repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). Use its file listing and resource documentation to select the annotations, model files, and features for the intended benchmark.
 
-| Resource | Status |
+| Resource | Location |
 |---|---|
-| S3G code, configuration templates, evaluation and demo scripts, feature-export tools | Available in this repository |
-| Initial annotations, model files, and feature archives | Available on Figshare |
-| Final Nr3D, ScanRefer, and Multi3DRef model packages, each with one existing training seed and matching configurations/features | In preparation; revised predicted-L evaluation is not yet verified from the public bundle |
-| Hugging Face dataset/model hosting | Migration pending; no final download URL yet |
+| S3G code, configuration templates, evaluation and demo scripts, feature-export tools | This GitHub repository |
+| Referential-cue annotations, model files, and feature archives | [Hugging Face](https://huggingface.co/datasets/nerozac421/SSR3DLLM) |
+| Nr3D, ScanRefer, and Multi3DRef task packages, each with one existing training seed and matching configurations/features | [Hugging Face files and resource documentation](https://huggingface.co/datasets/nerozac421/SSR3DLLM/tree/main) |
 
-The packed model and older feature archives are not verified substitutes for the final task-specific packages. Some ScanRefer/Multi3DRef proposal features, query caches, and DINOv2 features/sidecars remain to be distributed and matched to those packages. The annotation CSVs alone do not include the feature files they reference.
+Use the checkpoint, proposal features, query caches, and DINOv2 features/sidecars matched to each task configuration. The packed `SSR3DLLM.ckpt` and task-specific checkpoints serve different configurations. Annotation CSVs reference feature files that must be downloaded and placed separately.
 
 Raw datasets, base LLM/BERT weights, and large checkpoints are not stored in this Git repository. Obtain third-party datasets and pretrained models from their official sources under their own access terms and licenses. See [data placement](docs/data.md), the [asset scaffold](data/README.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
 
@@ -220,7 +219,7 @@ The repository also retains these benchmark entrypoints:
 
 ### Preparing Proposal-Level Features
 
-The Figshare collection provides several `MASK3D_FEATS_*` archives. Use features matched to the intended task, proposal cache, and checkpoint. The repository also includes export utilities that require the appropriate Mask3D checkpoint and processed data:
+Obtain the `MASK3D_FEATS_*` archives from the [Hugging Face resource repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). Use features matched to the intended task, proposal cache, and checkpoint. The repository also includes export utilities that require the appropriate Mask3D checkpoint and processed data:
 
 ```bash
 # validation / test side features
@@ -232,7 +231,7 @@ bash scripts/run_export_mask3d_features.sh train
 
 ### Preparing DINO Appearance Sidecars
 
-DINO appearance sidecar caches are not included in the current Figshare collection. The sidecar builder packages **already extracted per-object DINOv2 features** into query-specific caches using the matching Mask3D proposal cache; it does not itself extract DINOv2 features from raw ScanNet frames. Matching source features and attributes must be prepared first.
+Use the task-matched DINO appearance resources listed in the [Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). To construct query-specific caches, the sidecar builder packages **already extracted per-object DINOv2 features** using the matching Mask3D proposal cache; it does not itself extract DINOv2 features from raw ScanNet frames. Matching source features and attributes must be prepared first.
 
 The released evaluator expects one DINO sidecar `.pt` per query sample. Each CSV row should contain `mask3d_sample_cache_relpath` or `mask3d_sample_cache_path`, and the DINO sidecar root should mirror those relative paths. Each sidecar file must be a PyTorch dictionary with:
 

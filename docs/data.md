@@ -1,22 +1,10 @@
 # Data & Checkpoints
 
-This release does not include datasets or model weights.
-Use placeholders under `data/`, then fetch assets from your external release channels.
+The Git repository stores code and configuration files; large resources are hosted in the [official Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). Download the resources for your task and place them under `data/` or configure their external paths.
 
-## 1) Where to fill download links
+## 1) Resource repository and local placement
 
-Use this registry and fill links before public release:
-- `data/README.md`
-
-Current anonymous-review bundle link (project-owned assets):
-- `https://figshare.com/s/b4f92c34ceda0b17626d`
-
-The table there is organized by folder and includes:
-- required/optional status
-- expected payload format
-- source (fill)
-- download link (for project-owned assets, one shared bundle link is used)
-- SHA256 (fill)
+Use [Hugging Face](https://huggingface.co/datasets/nerozac421/SSR3DLLM) for project-owned annotations, checkpoints, and feature archives. The resource documentation identifies the task and configuration associated with each package. Follow [data/README.md](../data/README.md) for local placement, and obtain third-party datasets and base models from their official sources under their original terms.
 
 ## 2) Path configuration
 
@@ -29,8 +17,7 @@ You can choose either mode:
 
 ## 3) Optional preprocessing from raw
 
-The anonymous Figshare bundle already includes zipped `MASK3D_FEATS_*`.
-If those zip assets are not available in your environment, generate features locally:
+Download the `MASK3D_FEATS_*` archives from [Hugging Face](https://huggingface.co/datasets/nerozac421/SSR3DLLM), or generate features locally with the appropriate Step-2 checkpoint and processed data:
 
 ```bash
 # validation side
@@ -43,9 +30,9 @@ bash scripts/run_export_mask3d_features.sh train
 Then point `MASK3D_FEATS_TEST` and `MASK3D_FEATS_TRAIN` in `configs/paths.sh`
 to your exported directories.
 
-## 4) Optional DINO sidecar cache
+## 4) DINO sidecar cache
 
-DINO appearance sidecar caches are not hosted in the anonymous Figshare bundle because of storage limits. They are optional. If `SCANREFER_DINO_SAMPLE_CACHE_ROOT` and `MULTI3DREF_DINO_SAMPLE_CACHE_ROOT` are unset, scripts run without DINO fusion.
+Use the DINO appearance resources matched to the task configuration in the [Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). Configurations using DINO fusion require the corresponding sidecar caches. Leaving `SCANREFER_DINO_SAMPLE_CACHE_ROOT` or `MULTI3DREF_DINO_SAMPLE_CACHE_ROOT` unset disables fusion and changes the evaluation setting.
 
 To regenerate them, prepare DINOv2 multi-view object features from official ScanNet RGB-D frames and camera poses, and use the same Mask3D/CLASP proposal cache referenced by the evaluation CSV. Then run:
 
@@ -73,9 +60,9 @@ Set these paths in `configs/paths.sh`:
 - `SCANREFER_DINO_SAMPLE_CACHE_ROOT`
 - `MULTI3DREF_DINO_SAMPLE_CACHE_ROOT`
 - `DINO_FEATURE_DIM=1024`
-- `DINO_ALPHA=2.0`
+- `DINO_ALPHA`: use the checkpoint's task setting (1.0 for the paper's ScanRefer configuration; 2.0 for Multi3DRef).
 
-If you use the zipped feature assets from Figshare instead of local export, extract
+If you use the zipped feature assets from Hugging Face instead of local export, extract
 them under `<repo-root>/data/` and keep directory names unchanged:
 
 - `MASK3D_FEATS_TRAIN/`
@@ -91,6 +78,6 @@ them under `<repo-root>/data/` and keep directory names unchanged:
 
 Before tagging a public release:
 - keep `data/` as placeholders only
-- publish one external asset index with source + download links + SHA256
-- keep anonymous storage focused on project-owned checkpoints; point third-party assets to official sources
+- maintain the Hugging Face asset index with source, download links, and SHA256
+- host project-owned resources on Hugging Face; point third-party assets to official sources
 - run `bash scripts/check_paths.sh`

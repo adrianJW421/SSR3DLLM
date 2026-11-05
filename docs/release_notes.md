@@ -1,6 +1,6 @@
 # Release notes (snapshot)
 
-This directory is intended to be published as the **public GitHub repository** root.
+This is the **public GitHub code repository** for SSR3D-LLM. Project-owned annotations, checkpoints, and feature archives are distributed through the [official Hugging Face resource repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM).
 
 ## Included
 
@@ -21,7 +21,7 @@ This directory is intended to be published as the **public GitHub repository** r
   - `run_export_mask3d_features.sh` (optional local cache rebuild)
   - `eval_llm.sh` (metric helper used by appendix protocol)
 
-## Not included
+## Not stored in this Git repository
 
 - Archived non-mainline material is kept under `unrelated_to_release/` (not needed for mainline training/evaluation).
 - Datasets and large evaluation artifacts:

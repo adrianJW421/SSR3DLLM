@@ -3,21 +3,21 @@
 `data/` is placeholder-only in this repository.
 Do not commit real datasets or checkpoints.
 
-## Release Policy (Anonymous Phase)
+## Public Resource Distribution
 
-To fit anonymous storage limits, assets are split into:
+Resources are organized by source:
 
-1. Hosted by us (Figshare): project-owned checkpoints and small protocol files.
+1. Hosted on Hugging Face: project-owned checkpoints, annotations, and feature archives.
 2. Downloaded from official sources: third-party datasets and base language models.
-3. Optional fallback: rebuild visual frontend cache (`MASK3D_FEATS_*`) from Step-2 ckpt.
+3. Local preparation: rebuild visual frontend caches (`MASK3D_FEATS_*`) from the Step-2 checkpoint when needed.
 
-## A. Hosted by Us (Figshare)
+## A. Project Resources on Hugging Face
 
-Single anonymous-review bundle link (contains all project-owned assets in this section):
+Official resource repository:
 
-`https://figshare.com/s/b4f92c34ceda0b17626d`
+[SSR3D-LLM on Hugging Face](https://huggingface.co/datasets/nerozac421/SSR3DLLM)
 
-Note: this is a private review link and may have an expiry date.
+Use the repository's file listing and resource documentation to select matching checkpoints, annotations, and features. The paths below describe local placement after downloading or extracting the resources.
 
 | Path | Purpose | Size (approx) |
 |---|---|---:|
@@ -50,10 +50,9 @@ Note: this is a private review link and may have an expiry date.
 | `data/LLM_PATH/Tiny-Vicuna-1B/` | LLM weights (HF format) |  |
 | `data/REFERIT_SCANNET_FILE/keep_all_points_with_global_scan_alignment.pkl` | ReferIt3D ScanNet metadata pkl (needed by ReferIt3D suite) |  |
 
-## C. Rebuild Locally (Optional Fallback)
+## C. Local Feature Preparation
 
-The Figshare bundle already contains zipped `MASK3D_FEATS_*`.
-If download is unavailable in your environment, generate them locally:
+Download the `MASK3D_FEATS_*` archives from the [Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM), or generate features locally with the appropriate Step-2 checkpoint and processed data:
 
 ```bash
 # validation side
@@ -68,9 +67,9 @@ Then set in `configs/paths.sh`:
 - `MASK3D_FEATS_TEST=<your validation export dir>`
 - `MASK3D_FEATS_TRAIN=<your train export dir>`
 
-## D. Optional DINO Appearance Sidecar Cache
+## D. DINO Appearance Sidecar Cache
 
-The DINO sidecar cache is not hosted in the anonymous Figshare bundle because the bundle has a 20GB storage limit. It is optional: if `SCANREFER_DINO_SAMPLE_CACHE_ROOT` and `MULTI3DREF_DINO_SAMPLE_CACHE_ROOT` are unset, the evaluation scripts disable DINO fusion.
+Obtain the DINO appearance resources matched to the task configuration from the [Hugging Face repository](https://huggingface.co/datasets/nerozac421/SSR3DLLM). Configurations using DINO fusion require the corresponding sidecar caches. Leaving `SCANREFER_DINO_SAMPLE_CACHE_ROOT` or `MULTI3DREF_DINO_SAMPLE_CACHE_ROOT` unset disables fusion and changes the evaluation setting.
 
 To rebuild it locally, use the same Mask3D/CLASP proposal cache referenced by the evaluation CSV and DINOv2 multi-view object features generated from official ScanNet RGB-D frames and camera poses. Then run:
 
@@ -100,11 +99,11 @@ Then set in `configs/paths.sh`:
 - `SCANREFER_DINO_SAMPLE_CACHE_ROOT=<your ScanRefer DINO sidecar root>`
 - `MULTI3DREF_DINO_SAMPLE_CACHE_ROOT=<your Multi3DRef DINO sidecar root>`
 - `DINO_FEATURE_DIM=1024`
-- `DINO_ALPHA=2.0`
+- `DINO_ALPHA`: use the checkpoint's task setting (1.0 for the paper's ScanRefer configuration; 2.0 for Multi3DRef).
 
 ## E. If You Download Feature ZIPs: Expected Extraction Paths
 
-If you use the four feature zip files from the Figshare bundle, extract them to:
+Extract the task-specific feature ZIPs from the Hugging Face repository to their matching local paths:
 
 - `data/MASK3D_FEATS_TRAIN/`
 - `data/MASK3D_FEATS_TEST/`
