@@ -163,7 +163,7 @@ def eval_seg_model(bid,
         det_phrase_max = -1
     det_offset = int(det_phrase_max + 1) if det_phrase_max >= 0 else int(legacy_start_token)
 
-    # One-time debug print (helps diagnose protocol mismatches on clusters).
+    # Log token offset metadata once per run.
     try:
         if not hasattr(eval_seg_model, "_warned_det_offset"):
             eval_seg_model._warned_det_offset = True  # type: ignore[attr-defined]

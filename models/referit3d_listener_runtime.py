@@ -326,12 +326,10 @@ class ReferIt3DListenerRuntime(nn.Module):
                 pass
 
         # NOTE:
-        # - For pure inference usage inside SSR3DLLM, we keep class tokens minimal by default
-        #   to avoid tokenizing hundreds of class names and loading ScanNet metadata.
-        # - But when we fine-tune the Vigor listener (SSR3DLLM_VIGOR_FINETUNE=1), using minimal
-        #   class-name tokens ("pad/dummy") breaks the language-clf / cross-class behavior and
-        #   can quickly destroy the pretrained listener (as observed in Step4 stage3).
-        # Therefore: default to full class-name tokens when FINETUNE=1.
+        # - For inference inside SSR3DLLM, keep class tokens minimal by default
+        #   to avoid tokenizing all class names and loading ScanNet metadata.
+        # - When fine-tuning the Vigor listener (SSR3DLLM_VIGOR_FINETUNE=1), use full
+        #   class-name tokens by default to preserve language-classification and cross-class behavior.
         finetune_listener = _env_bool("SSR3DLLM_VIGOR_FINETUNE", False)
         use_full_class_tokens = _env_bool("SSR3DLLM_VIGOR_USE_FULL_CLASS_TOKENS", finetune_listener)
         scannet_file = _env_str("SSR3DLLM_VIGOR_SCANNET_FILE", "")
@@ -450,9 +448,7 @@ class ReferIt3DListenerRuntime(nn.Module):
         if ckpt:
             self.load_checkpoint(ckpt)
 
-        # Cache BN modules so we can optionally freeze BN running stats during training.
-        # This is important for Step4: BN buffers drifting on mixed dialog data can break
-        # the listener's eval-time behavior even if most weights are unchanged.
+        # Cache BN modules so running stats can optionally be frozen during mixed-data fine-tuning.
         try:
             self._bn_modules = [
                 m for m in self.model.modules() if isinstance(m, nn.modules.batchnorm._BatchNorm)

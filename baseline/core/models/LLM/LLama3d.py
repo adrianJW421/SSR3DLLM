@@ -728,7 +728,7 @@ def load_llama_model_and_tokenizer(llama_config):
         except Exception:
             print(f"[LLM][stepslot_adapter][warn] failed to load adapter: {adapter_path}", flush=True)
 
-    # Optional: load 503 geom routing resources (dedicated LoRA + step-slot projections)
+    # Optional: load geometry routing resources (dedicated LoRA + step-slot projections)
     # directly from a Vigor llama-step-slot checkpoint.
     geom_ckpt = (
         os.environ.get("SSR3DLLM_GEOM_STEPSLOT_CKPT", "").strip()

@@ -814,8 +814,8 @@ class SSR3DLLMGeomHeadForLLM(nn.Module):
         #   - SSR3DLLM_VIGOR_TRAINABLE_PATTERNS="substr1,substr2,..." (only for partial)
         #
         # Rationale:
-        # - stage1/2 typically keep listener frozen to preserve cross-class behavior.
-        # - stage3 can optionally unfreeze only a tiny subset to avoid "training collapse".
+        # - Keeping the listener frozen (`none`) preserves pretrained cross-class behavior.
+        # - `partial` unfreezes only matching parameter subsets for controlled adaptation.
         finetune = self._env_flag("SSR3DLLM_VIGOR_FINETUNE", "0")
         mode = str(os.environ.get("SSR3DLLM_VIGOR_FINETUNE_MODE", "full" if finetune else "none")).strip().lower()
         if mode in {"0", "false", "off", "no", "n"}:
@@ -892,9 +892,8 @@ class SSR3DLLMGeomHeadForLLM(nn.Module):
                 need_new = True
         if need_new:
             self._vigor_step_proj = nn.Linear(self.query_dim, int(inner_dim), bias=True).to(device=device)
-        # By default we keep this projection frozen, since training the Vigor runtime/listener
-        # should be opt-in. Stage3 can enable training of ONLY this projection to better align
-        # SSR3DLLM query features with the (frozen) Vigor listener input space.
+        # Keep this projection frozen by default; set SSR3DLLM_VIGOR_TRAIN_STEP_PROJ=1
+        # to train it for aligning SSR3DLLM query features with the Vigor listener input space.
         train_step_proj = self._env_flag("SSR3DLLM_VIGOR_TRAIN_STEP_PROJ", "0")
         try:
             for p in self._vigor_step_proj.parameters():
@@ -1614,11 +1613,8 @@ class SSR3DLLMGeomHeadForLLM(nn.Module):
                 out_losses["loss_ssr3d_chain_lang_ce"] = out["loss_lang_ce"].detach() * w
             if loss_distill is not None:
                 out_losses["loss_ssr3d_distill_vigor"] = loss_distill * float(w_distill_vigor)
-            # Optional: "anchor" regularization in weight space to prevent catastrophic drift
-            # when fine-tuning a tiny subset of Vigor listener parameters (stage3).
-            #
-            # This is intentionally lightweight (L2-SP) and only applies to params that are
-            # currently trainable (requires_grad=True), so it remains cheap under partial finetune.
+            # Optional: lightweight L2-SP weight-space regularization applied only to
+            # trainable listener parameters (requires_grad=True) during partial fine-tuning.
             #
             # Env:
             #   SSR3DLLM_VIGOR_ANCHOR_WEIGHT: float, default 0 (disabled)
@@ -1647,7 +1643,7 @@ class SSR3DLLMGeomHeadForLLM(nn.Module):
                                 continue
                             terms.append((p.to(dtype=torch.float32) - p0.to(device=p.device)).pow(2).mean())
 
-                    # (B) Anchor trainable step-projection params (stage3 "step_proj only" mode).
+                    # (B) Anchor trainable step-projection parameters.
                     if getattr(self, "_vigor_step_proj", None) is not None:
                         trainable_step_proj: List[Tuple[str, torch.nn.Parameter]] = [
                             (n, p) for n, p in self._vigor_step_proj.named_parameters() if getattr(p, "requires_grad", False)
@@ -3093,8 +3089,7 @@ class SSR3DLLMGeomHeadForLLM(nn.Module):
                     else:
                         dtext_dbg = None
 
-                    # Student-side quick sanity: show top-k logits for anchor step and target step.
-                    # This helps diagnose "collapse to same pred" quickly.
+                    # Log top-k student logits for the anchor step and target step.
                     try:
                         st_anchor_logits = pointer_logits[0, 0, : (Q + 1)].detach()
                         st_target_logits = pointer_logits[0, pred_target_step, : (Q + 1)].detach()
@@ -3140,8 +3135,7 @@ class SSR3DLLMGeomHeadForLLM(nn.Module):
                                         teacher_final_topk = "[]"
                                         teacher_final_margin = "nan"
 
-                                    # If teacher provides per-step logits (e.g. Vigor export with steps),
-                                    # also print step0/step_last top-k to see whether teacher itself collapses.
+                                    # If teacher provides per-step logits, also log step0 and final-step top-k predictions.
                                     if isinstance(t_steps, torch.Tensor) and t_steps.dim() == 2 and t_steps.numel() > 0:
                                         try:
                                             t0 = t_steps[0, : (Q + 1)]

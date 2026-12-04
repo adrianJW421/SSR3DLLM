@@ -179,9 +179,7 @@ def build_cfg(mode: str):
             # Keep a single (cheap) batch so we can still run external evals in epoch_end hooks
             # (e.g. SSR3DLLM_VIGOR_STEPSLOT_EVAL), while avoiding expensive internal metrics.
             apply_overrides(cfg.trainer, {"limit_test_batches": 1})
-    # Sanity-check behavior:
-    # - By default follow the trainer YAML (so smoke configs can catch val bugs early).
-    # - Allow overriding via env var SSR3DLLM_NUM_SANITY_VAL_STEPS when needed.
+    # Validation sanity steps: follow the trainer YAML by default, with optional env override.
     sanity_raw = os.environ.get("SSR3DLLM_NUM_SANITY_VAL_STEPS", "").strip()
     if sanity_raw:
         try:
@@ -196,8 +194,7 @@ def build_cfg(mode: str):
 
     refresh_links(cfg)
 
-    # Step-token SFT: adjust checkpoint monitor/filename to use rel3d metrics,
-    # since AP metrics may be disabled/irrelevant in this experiment.
+    # Under step-token SFT, monitor rel3d validation metrics instead of instance AP.
     def _flag(name: str) -> bool:
         v = os.environ.get(name, "0")
         return str(v).strip().lower() in {"1", "true", "yes", "y", "on"}

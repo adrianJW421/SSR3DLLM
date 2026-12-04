@@ -299,7 +299,7 @@ def main() -> None:
     print(f"# baseline_pred_dir={args.baseline_pred_dir}")
     print(f"# ours_pred_dir={args.ours_pred_dir}")
     print(f"# seed={args.seed}, k_per_task={args.k_per_task}")
-    print("# Paste the following rows into Table `tab:cap_preserve_examples` (Appendix).")
+    print("# LaTeX table rows (baseline vs. ours):")
     print()
 
     sampled_scene_ids: List[str] = []

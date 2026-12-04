@@ -1030,19 +1030,10 @@ class ModelingGrounded3DLLM(pl.LightningModule):
                                                 online_out_preview = None
 
                                                 # ------------------------------------------------------------
-                                                # SSR3DLLM: single-step fallback for ScanRefer/M3DRef (minimal probe)
-                                                #
-                                                # Motivation:
-                                                # - ScanRefer/M3DRef do not always have reliable multi-step chains.
-                                                # - For debugging "is the geom pipeline working at all?", we want a
-                                                #   deterministic, GT-derived single-step chain to avoid massive skipping
-                                                #   due to missing referential_order / steps_json coverage.
-                                                #
-                                                # Behavior:
-                                                # - When enabled, we set `lang_info.rel_referential_order` to a fixed-length
-                                                #   list of the *target semantic class name* (repeated) based on GT labels,
-                                                #   i.e. ["chair","chair","chair","chair"] (order_len controlled by env).
-                                                # - This avoids any heuristic parsing and does NOT require steps_json.
+                                                # Optional single-step referential-order mode for ScanRefer/M3DRef.
+                                                # When enabled, sets `lang_info.rel_referential_order` to a fixed-length
+                                                # list of the target semantic class name (length controlled by env)
+                                                # without requiring external step annotations.
                                                 #
                                                 # Enable via:
                                                 #   export SSR3DLLM_GROUNDING_SINGLE_STEP=1
@@ -2281,7 +2272,7 @@ class ModelingGrounded3DLLM(pl.LightningModule):
                         logs.pop("train_loss_rel3d_role")
 
                 if step_sft:
-                        # Hide legacy instance-seg loss components in logs for this experiment.
+                        # Omit instance-segmentation loss keys when running step-token SFT.
                         for k in list(logs.keys()):
                                 if ("loss_ce" in k) or ("loss_mask" in k) or ("loss_dice" in k):
                                         logs.pop(k, None)
@@ -4886,12 +4877,9 @@ class ModelingGrounded3DLLM(pl.LightningModule):
                 log_prefix = f"val"
                 ap_results = {}
 
-                # Fast sanity eval mode:
-                # - Skip expensive instance AP (eval_det + official instance evaluation)
+                # Optional fast evaluation mode:
+                # - Skip instance AP evaluation (eval_det + official instance evaluation)
                 # - Keep grounding metrics (ScanRefer/M3DRef) via collect_grounding_score
-                #
-                # This is intended for per-epoch "health checks" during finetune to quickly
-                # catch collapses (e.g., 0.00X grounding IoU), not for paper numbers.
                 #
                 # Env:
                 #   - SSR3DLLM_SKIP_INSTANCE_AP_EVAL=1
@@ -5307,8 +5295,8 @@ class ModelingGrounded3DLLM(pl.LightningModule):
                                 with full_path.open("w", encoding="utf-8") as fp:
                                         json.dump(ap_results, fp, indent=2)
 
-                                # Optional: fast "capability preservation" language metrics on the saved per-scene
-                                # prediction JSONs (used for quick health checks during training).
+                                # Optional: compute lightweight language metrics on saved per-scene
+                                # prediction JSONs during validation.
                                 #
                                 # This does NOT replace the full evaluation protocol; use
                                 # `scripts/run_eval_appendix_examples.sh` for full evaluation.

@@ -232,8 +232,7 @@ def _normalize_prompt_ex(question: str, profile: str, scene_id: str, config_root
 
 def _build_full_prompt_text(*, llm, effective_question: str) -> str:
     """
-    Reconstruct the *string-level* prompt that `build_input_from_segments(...)` encodes.
-    This is for debugging "full input string" mismatches against paper pipelines.
+    Reconstruct the string-level prompt encoded by `build_input_from_segments(...)`.
     """
     try:
         prompts = getattr(llm, "prompts", None) or {}
