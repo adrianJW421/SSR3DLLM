@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# SSR3D-LLM (SSR3DLLM) mainline training entry (per release experiment log):
-# one-pass step-slot + freeze-gated variable-length mask + LoRA (base training).
-#
-# This script is adapted from:
-#   final_scripts/train_llama_stepslot_onepass_varlen_stop_base_lora.sh
-# but removes hard-coded server paths and reads them from `configs/paths.sh`.
+# SSR3D-LLM (SSR3DLLM) base training entrypoint:
+# one-pass step-slot + freeze-gated variable-length mask + LoRA.
+# Reads paths from `configs/paths.sh`.
 #
 # Run:
 #   bash scripts/train_llama_stepslot_onepass_varlen_stop_base_lora.sh

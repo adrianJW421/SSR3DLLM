@@ -23,14 +23,11 @@ This is the **public GitHub code repository** for SSR3D-LLM. Project-owned annot
 
 ## Not stored in this Git repository
 
-- Archived non-mainline material is kept under `unrelated_to_release/` (not needed for mainline training/evaluation).
 - Datasets and large evaluation artifacts:
   - ScanNet / ScanNet200 raw and processed data
   - ReferIt3D / ViGOR-format CSVs and other derived files
 - Pretrained model weights and training outputs:
   - `pretrained/`, `saved/`, `outputs/`
-- Internal experimental scripts and legacy branches not needed for the main training/evaluation path
-- Unrelated research modules that are not part of the baseline or SSR3DLLM mainline (e.g., the previously vendored GVerifier code path)
 
 ## Path configuration
 

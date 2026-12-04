@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# SSR3D-LLM (SSR3DLLM) mainline evaluation entry (per release experiment log):
-# one-pass + implicit chain prompt (Stage C-pred), evaluate with varlen mask on/off.
-#
-# Adapted from:
-#   final_scripts/eval_llama_stepslot_varlen_chain_onepass_pred.sh
-# but reads paths from `configs/paths.sh` and writes outputs under `outputs/`.
+# SSR3D-LLM (SSR3DLLM) evaluation entrypoint:
+# one-pass + implicit chain prompt (Stage C-pred), evaluated with varlen mask on/off.
+# Reads paths from `configs/paths.sh` and writes outputs under `outputs/`.
 #
 # Run:
 #   bash scripts/eval_llama_stepslot_varlen_chain_onepass_pred.sh

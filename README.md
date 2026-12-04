@@ -289,7 +289,6 @@ Use the placeholder structure under `data/` and fill assets locally.
 ## Docs Index
 
 - `docs/data.md`: data/checkpoint preparation for this release
-- `docs/release_checklist.md`: maintainer release checklist
 - `docs/release_notes.md`: release scope and notes
 - `docs/scripts.md`: human-friendly script entrypoints and legacy mapping
 - `docs/ssr3dllm_pipeline.md`: pipeline overview and knobs

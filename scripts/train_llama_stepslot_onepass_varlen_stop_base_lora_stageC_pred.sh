@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# SSR3D-LLM (SSR3DLLM) mainline training entry (per release experiment log):
-# Stage C-pred: implicit chain prediction prompt (no step phrases).
-#
-# Adapted from:
-#   final_scripts/train_llama_stepslot_onepass_varlen_stop_base_lora_stageC_pred.sh
-# but reads paths from `configs/paths.sh`.
+# SSR3D-LLM (SSR3DLLM) Stage C-pred training entrypoint:
+# implicit chain prediction prompt (no step phrases).
+# Reads paths from `configs/paths.sh`.
 #
 # Run:
 #   bash scripts/train_llama_stepslot_onepass_varlen_stop_base_lora_stageC_pred.sh

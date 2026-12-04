@@ -5310,8 +5310,8 @@ class ModelingGrounded3DLLM(pl.LightningModule):
                                 # Optional: fast "capability preservation" language metrics on the saved per-scene
                                 # prediction JSONs (used for quick health checks during training).
                                 #
-                                # This does NOT replace the paper protocol; use
-                                # `final_scripts/eval_step4_capability_preservation_ckpt.sh` for full evaluation.
+                                # This does NOT replace the full evaluation protocol; use
+                                # `scripts/run_eval_appendix_examples.sh` for full evaluation.
                                 do_fast_cap = _ssr3dllm_env_flag("SSR3DLLM_FAST_CAP_PRESERVE", "0")
                                 if do_fast_cap:
                                         # Ensure all ranks finished writing per-scene JSONs before summarizing.

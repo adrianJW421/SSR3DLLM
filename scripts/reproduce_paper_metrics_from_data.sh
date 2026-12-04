@@ -4,15 +4,15 @@ set -euo pipefail
 # Reproduce paper-facing metrics from pre-staged assets under `data/`.
 #
 # Coverage:
-# 1) P1 train chain (optional): base LoRA -> stageC_pred
-# 2) P1 main eval (50.3-style): varlen=0/1 on NR3D/SR3D
-# 3) Main-table 51.9-style eval: combined trainlog protocol (+ nr3d/sr3d split)
-# 4) P2 eval:
-#    - ours (step-slot proxy; QueryAcc + Reference-Accuracy in logs)
+# 1) Training chain (optional): base LoRA -> stageC_pred
+# 2) One-pass variable-length evaluation: varlen=0/1 on NR3D/SR3D
+# 3) ReferIt3D listener suite evaluation: combined protocol (+ nr3d/sr3d split)
+# 4) Proposal-level grounding evaluation:
+#    - ours (step-slot readout; QueryAcc + Reference-Accuracy in logs)
 #    - baseline refmatch qnorm (requires eval_vigor_refmatch_baseline_aabb.py tool)
 #
 # Usage:
-#   cd final_github_release
+#   cd <repo-root>
 #   bash scripts/reproduce_paper_metrics_from_data.sh
 #
 # Optional:
@@ -47,7 +47,7 @@ MAX_DISTRACTORS="${MAX_DISTRACTORS:-51}"
 
 P1_EVAL_CKPT="${P1_EVAL_CKPT:-${LLAMA_STEPSLOT_EVAL_CKPT:-${DATA_ROOT}/LLAMA_STEPSLOT_EVAL_CKPT/llama_stepslot_onepass_varlen_mask_stageC_pred_latest_best.pth}}"
 
-# 51.9 protocol ckpt: in this release, default to UB listener checkpoint path.
+# ReferIt3D listener suite checkpoint (defaults to the UB listener checkpoint path).
 EVAL_519_CKPT="${EVAL_519_CKPT:-${LLAMA_STEPSLOT_EVAL_CKPT_519:-${LLAMA_STEPSLOT_EVAL_CKPT_UB:-${DATA_ROOT}/LLAMA_STEPSLOT_EVAL_CKPT_UB/best_model.pth}}}"
 EVAL_519_ONEPASS="${EVAL_519_ONEPASS:-0}"
 EVAL_519_SVSN_WEIGHT="${EVAL_519_SVSN_WEIGHT:-0.25}"
@@ -55,7 +55,7 @@ EVAL_519_BATCH_SIZE="${EVAL_519_BATCH_SIZE:-64}"
 EVAL_519_LLM_MAX_LEN="${EVAL_519_LLM_MAX_LEN:-64}"
 EVAL_519_LLM_MEM_TOKENS="${EVAL_519_LLM_MEM_TOKENS:-16}"
 
-# P2 ours
+# Proposal-level step-slot evaluation (ours)
 P2_OURS_CKPT="${P2_OURS_CKPT:-${P1_EVAL_CKPT}}"
 P2_OURS_BATCH_SIZE="${P2_OURS_BATCH_SIZE:-64}"
 P2_OURS_RANDOM_SEED="${P2_OURS_RANDOM_SEED:-2020}"
@@ -63,7 +63,7 @@ P2_OURS_LLM_MAX_LEN="${P2_OURS_LLM_MAX_LEN:-64}"
 P2_OURS_LLM_MEM_TOKENS="${P2_OURS_LLM_MEM_TOKENS:-16}"
 P2_OURS_ONEPASS="${P2_OURS_ONEPASS:-1}"
 
-# P2 baseline (qnorm)
+# Proposal-level baseline evaluation (qnorm)
 MASK3D_FEATS_TRAIN_QNORM="${MASK3D_FEATS_TRAIN_QNORM:-${DATA_ROOT}/MASK3D_FEATS_TRAIN_predbox_qnorm}"
 MASK3D_FEATS_TEST_QNORM="${MASK3D_FEATS_TEST_QNORM:-${DATA_ROOT}/MASK3D_FEATS_TEST_predbox_qnorm}"
 G3DLLM_CKPT="${G3DLLM_CKPT:-${DATA_ROOT}/grounded3dllm_ckpts/step3/last-epoch.ckpt}"

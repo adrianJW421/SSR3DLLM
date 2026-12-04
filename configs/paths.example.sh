@@ -76,7 +76,7 @@ export MULTI3DREF_LLAMA_STEPSLOT_EVAL_CKPT="${MULTI3DREF_LLAMA_STEPSLOT_EVAL_CKP
 
 # Optional: UB listener checkpoint (single release directory).
 export LLAMA_STEPSLOT_EVAL_CKPT_UB="${LLAMA_STEPSLOT_EVAL_CKPT_UB:-${REPO_ROOT}/data/LLAMA_STEPSLOT_EVAL_CKPT_UB/best_model.pth}"
-# Backward-compatible alias: 519 profile now defaults to UB checkpoint path.
+# Backward-compatible alias defaulting to the UB listener checkpoint path.
 export LLAMA_STEPSLOT_EVAL_CKPT_519="${LLAMA_STEPSLOT_EVAL_CKPT_519:-${LLAMA_STEPSLOT_EVAL_CKPT_UB}}"
 
 # Optional: unified SSR3DLLM checkpoint for language + "<geom>" routed inference.

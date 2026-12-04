@@ -7,7 +7,7 @@ but runs inference on a small, reproducible subset and dumps per-step top-k, ran
 and varlen/STOP "freeze" diagnostics.
 
 Usage pattern (recommended):
-  - Put all config in a shell script (see `final_scripts/export_stepwise_trace.sh`)
+  - Put all config in a shell script or pass CLI/env arguments
   - Call this script in `--mode evaluate`
   - Control selection/output via env vars:
       VIGOR_TRACE_STIMULUS_IDS_JSON=/path/to/interp_cases.json

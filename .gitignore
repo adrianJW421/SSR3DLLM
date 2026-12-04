@@ -1,0 +1,22 @@
+# Machine-specific local path config (copy from configs/paths.example.sh)
+configs/paths.sh
+
+# macOS metadata
+.DS_Store
+
+# Runtime outputs and local checkpoints
+outputs/
+saved/
+pretrained/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Editor / IDE metadata
+.vscode/
+.idea/

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Historical "51.9" protocol evaluator:
+# ReferIt3D listener evaluation suite:
 # 1) combined_trainlog (nr3d + sr3d augmentation, s_vs_n_weight=0.25)
 # 2) nr3d split
 # 3) sr3d split
 #
 # Paths are loaded from configs/paths.sh via scripts/_common.sh.
-# This script expects a 519-compatible listener wrapper checkpoint.
-# In this release, LLAMA_STEPSLOT_EVAL_CKPT_519 defaults to the UB checkpoint path.
+# This script expects a compatible listener wrapper checkpoint
+# (defaults to the UB checkpoint path when configured).
 
 # shellcheck disable=SC1091
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_common.sh"
@@ -41,7 +41,7 @@ MAX_DISTRACTORS="${MAX_DISTRACTORS:-51}"
 N_WORKERS="${N_WORKERS:-8}"
 BATCH_SIZE="${BATCH_SIZE:-64}"
 
-# Match historical defaults used by the 51.9 protocol.
+# Default evaluation settings for the ReferIt3D listener suite.
 VIGOR_LLM_MAX_LEN="${VIGOR_LLM_MAX_LEN:-64}"
 VIGOR_LLM_MEM_TOKENS="${VIGOR_LLM_MEM_TOKENS:-16}"
 VIGOR_LLM_USE_BF16="${VIGOR_LLM_USE_BF16:-1}"
@@ -58,7 +58,7 @@ export VIGOR_LLM_MEM_TOKENS
 export VIGOR_LLM_USE_BF16
 export VIGOR_LLM_STEPSLOT_ONEPASS
 
-# Kept for parity with historical script; not used in eval forward pass.
+# Distillation knobs kept for CLI compatibility; unused during evaluation forward pass.
 export VIGOR_LLM_DISTILL_W="${VIGOR_LLM_DISTILL_W:-1.0}"
 export VIGOR_LLM_DISTILL_TYPE="${VIGOR_LLM_DISTILL_TYPE:-cos}"
 export VIGOR_LLM_GLOBAL_DISTILL_W="${VIGOR_LLM_GLOBAL_DISTILL_W:-1.0}"
@@ -118,7 +118,7 @@ _run() {
   grep -n "Reference-Accuracy:" "${out_dir}/eval.log" || true
 }
 
-# (1) Historical trainlog-style combined evaluation (~0.519)
+# (1) Combined Nr3D + Sr3D evaluation
 _run "combined_trainlog" -referit3D-file "${NR3D_CSV}" --augment-with-sr3d "${SR3D_CSV}" --s-vs-n-weight "${SVSN_WEIGHT}"
 
 # (2) Split evaluation
