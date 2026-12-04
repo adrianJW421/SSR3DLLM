@@ -64,11 +64,9 @@ def log_train_test_information():
                 meters[phase + '_referential_acc'],
             )
 
-            # 原始 607 类 object head 的准确率（仅在未启用 ScanNet200 头时打印）
             if args.obj_cls_alpha > 0 and not getattr(args, "use_scannet200_obj_cls", False):
                 info += ', Object-Clf-Acc: {:.4f}'.format(meters[phase + '_object_cls_acc'])
 
-            # ScanNet200 头的准确率（仅在启用 use_scannet200-obj-cls 时打印）
             if getattr(args, "use_scannet200_obj_cls", False):
                 key = phase + '_scannet_object_cls_acc'
                 if key in meters:

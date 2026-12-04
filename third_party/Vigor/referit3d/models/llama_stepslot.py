@@ -1349,7 +1349,6 @@ class ReferIt3DNetTransformerLlamaStepSlot(nn.Module):
                         tau=float(varlen_pred_tau),
                     )
             except Exception:
-                # Keep eval robust: if prediction fails, fall back to oracle/no mask.
                 pass
             try:
                 self.last_order_valid_mask_pred = order_valid_mask.detach() if torch.is_tensor(order_valid_mask) else None

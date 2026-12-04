@@ -62,9 +62,8 @@ class ReferIt3DNet_transformer(nn.Module):
                 activation="gelu",
                 batch_first=True,
             )
-            # 两层轻量自注意力，用于在上下文对象间调制 Mask3D 特征。
             self.mask3d_adapter = nn.TransformerEncoder(encoder_layer, num_layers=2)
-            self.object_encoder = None  # 不使用 PointNet++
+            self.object_encoder = None
         else:
             self.object_encoder = PointNetPP(sa_n_points=[32, 16, None],
                                             sa_n_samples=[[32], [32], [None]],
@@ -482,7 +481,6 @@ class ReferIt3DNet_transformer(nn.Module):
                 obj_clf_loss = torch.tensor(0.0, device=LOGITS.device)
         lang_clf_loss = 0
         if not self.disable_text_loss:
-            # 在 DataParallel 下若 tokens 未被正确切分，LANG_LOGITS 可能重复，形状大于 target_class。
             if LANG_LOGITS.shape[0] != batch['target_class'].shape[0]:
                 LANG_LOGITS = LANG_LOGITS[:batch['target_class'].shape[0]]
             # Optionally override target_class with ScanNet200-contiguous label (per-target) when available.

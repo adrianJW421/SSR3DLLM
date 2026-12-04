@@ -425,7 +425,6 @@ def single_epoch_train(model, data_loader, criteria, optimizer, device, pad_idx,
             except Exception:
                 pass
 
-        # 原始 607 类 object head 的准确率（仅在未启用 ScanNet200 头时统计）
         if args.obj_cls_alpha > 0 and not getattr(args, "use_scannet200_obj_cls", False):
             cls_b_acc, _ = cls_pred_stats(res['class_logits'], batch['class_labels'], ignore_label=pad_idx)
             cls_acc_mtr.update(cls_b_acc, batch_size)
@@ -1283,7 +1282,6 @@ def evaluate_on_dataset(model, data_loader, criteria, device, pad_idx, args, ran
                         return float(v[0])
                     return float(v)
 
-                # Use oracle cardinality by default: K_pred = |GT| (can override via env).
                 pred_k_mode = _env_str("VIGOR_M3DREF_F1_PRED_K", "gt").strip().lower()
                 thr = _env_float("VIGOR_M3DREF_F1_SCORE_THR", 0.0)
                 score_kind = _env_str("VIGOR_M3DREF_F1_SCORE_KIND", "softmax").strip().lower()
@@ -1392,7 +1390,6 @@ def evaluate_on_dataset(model, data_loader, criteria, device, pad_idx, args, ran
             except Exception:
                 pass
 
-        # 原始 607 类 object head 的准确率（仅在未启用 ScanNet200 头时统计）
         if args.obj_cls_alpha > 0 and not getattr(args, "use_scannet200_obj_cls", False):
             cls_b_acc, _ = cls_pred_stats(res['class_logits'], batch['class_labels'], ignore_label=pad_idx)
             cls_acc_mtr.update(cls_b_acc, batch_size)
@@ -1809,8 +1806,6 @@ def detailed_predictions_on_dataset(model, data_loader, args, device, FOR_VISUAL
 
     export_varlen = _env_flag("VIGOR_VARLEN_EXPORT_PRED", "0")
     if export_varlen:
-        # Export per-sample oracle and predicted varlen masks / lengths for B-tier diagnostics.
-        # This must not affect evaluation metrics.
         res["varlen_oracle_mask"] = list()  # list[np.ndarray] of shape [B,O]
         res["varlen_pred_mask"] = list()  # list[np.ndarray] of shape [B,O]
         res["varlen_L_oracle"] = list()  # list[np.ndarray] of shape [B]

@@ -467,8 +467,6 @@ class SemanticSegmentationDataset(torch.utils.data.Dataset):
 
         if self.lang_query > 0:
             self.multi_lang_source = []
-            # Filter out degenerate referential grounding entries (missing text / missing target ids)
-            # to avoid downstream "[grounding_steps] missing target_gt_id" skips during eval.
             def _valid_ref_entry(x):
                 try:
                     if not isinstance(x.get('description', None), str) or not x['description'].strip():
@@ -578,8 +576,6 @@ class SemanticSegmentationDataset(torch.utils.data.Dataset):
                     m3dref_source = json.load(f)
                 m3dref_source = [
                     i for i in m3dref_source if i['scene_id'] in self.scene_ids]
-                # Multi3DRef json may contain entries with empty object_ids (≈10%).
-                # These cannot provide target_gt_id and will be skipped by SSR3DLLM strict eval.
                 m3dref_source = [i for i in m3dref_source if _valid_ref_entry(i)]
                 self.multi_lang_source.extend(m3dref_source)
                 print(

@@ -445,9 +445,7 @@ class ListeningDataset(Dataset):
             except Exception:
                 pass
         res['objects'] = pad_samples(samples, self.max_context_size)
-        # 记录实例 ID，便于基于 Mask3D 预提取特征进行映射。
         res['instance_ids'] = np.array([o.object_id for o in context] + [-1] * (self.max_context_size - len(context)), dtype=np.int64)
-        # 若指定了 Mask3D 预提取特征目录，记录该 scene 的特征路径。
         if self.mask3d_feature_root:
             res['mask3d_feature_path'] = str(self.mask3d_feature_root / f"{scan_id}.pt")
         if dino_feat is not None:
